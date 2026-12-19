@@ -1,0 +1,296 @@
+﻿@{
+    ViewData["Title"] = "Generador de usuarios";
+}
+
+<div class="faker-page">
+
+    <!-- Encabezado -->
+    <section class="page-header">
+
+        <div>
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Volver al Dashboard
+            </a>
+
+            <h1>
+                <i class="fa-solid fa-users"></i>
+                Generador de usuarios
+            </h1>
+
+            <p>
+                Configura y genera registros ficticios
+                para la tabla Usuarios.
+            </p>
+        </div>
+
+        <span class="entity-status available">
+            Seeder disponible
+        </span>
+
+    </section>
+
+    <div class="generator-layout">
+
+        <!-- Configuración -->
+        <section class="generator-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Configuración</h2>
+                    <p>Define los parámetros de generación.</p>
+                </div>
+
+                <i class="fa-solid fa-sliders"></i>
+            </div>
+
+            <form id="formUsuarioSeeder">
+                
+                @Html.AntiForgeryToken()
+
+                <!-- Cantidad -->
+                <div class="form-group">
+                    <label for="cantidad">
+                        Cantidad de registros
+                    </label>
+
+                    <input type="number"
+                           id="cantidad"
+                           name="cantidad"
+                           class="form-control"
+                           value="100"
+                           min="1"
+                           max="10000"
+                           required />
+
+                    <small>
+                        Puedes generar entre 1 y 10,000 usuarios.
+                    </small>
+                </div>
+
+                <!-- Locale -->
+                <div class="form-group">
+                    <label for="locale">
+                        Configuración regional
+                    </label>
+
+                    <select id="locale"
+                            name="locale"
+                            class="form-select">
+
+                        <option value="es_MX" selected>
+                            Español - México
+                        </option>
+
+                        <option value="es">
+                            Español
+                        </option>
+
+                        <option value="en">
+                            Inglés
+                        </option>
+
+                        <option value="pt_BR">
+                            Portugués - Brasil
+                        </option>
+
+                        <option value="fr">
+                            Francés
+                        </option>
+
+                    </select>
+                </div>
+
+                <!-- Fecha -->
+                <div class="form-group">
+                    <label for="antiguedad">
+                        Antigüedad de los registros
+                    </label>
+
+                    <select id="antiguedad"
+                            name="antiguedad"
+                            class="form-select">
+
+                        <option value="1">Último año</option>
+                        <option value="2" selected>Últimos 2 años</option>
+                        <option value="5">Últimos 5 años</option>
+                        <option value="10">Últimos 10 años</option>
+
+                    </select>
+                </div>
+
+                <!-- Estado -->
+                <div class="form-group">
+
+                    <label>Estado de los usuarios</label>
+
+                    <div class="status-options">
+
+                        <label class="form-check">
+                            <input type="radio"
+                                   name="estado"
+                                   value="aleatorio"
+                                   checked />
+                            <span>Aleatorio</span>
+                        </label>
+
+                        <label class="form-check">
+                            <input type="radio"
+                                   name="estado"
+                                   value="activos" />
+                            <span>Todos activos</span>
+                        </label>
+
+                        <label class="form-check">
+                            <input type="radio"
+                                   name="estado"
+                                   value="inactivos" />
+                            <span>Todos inactivos</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- Acciones -->
+                <div class="generator-actions">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            id="btnVistaPrevia">
+                        <i class="fa-solid fa-eye"></i>
+                        Vista previa
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGenerar">
+                        <i class="fa-solid fa-database"></i>
+                        Generar e insertar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Información -->
+        <aside class="generator-sidebar">
+
+            <div class="info-card">
+
+                <div class="info-card-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <h3>Información del Seeder</h3>
+
+                <p>
+                    Este generador utiliza Bogus para
+                    construir registros ficticios.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Entidad:</strong> Usuarios
+                    </li>
+                    <li>
+                        <strong>Tabla:</strong> Usuarios
+                    </li>
+                    <li>
+                        <strong>Base de datos:</strong> Cafeteria
+                    </li>
+                    <li>
+                        <strong>Motor:</strong> SQL Server
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-card-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+
+                <h3>Campos generados</h3>
+
+                <ul>
+                    <li>Nombre</li>
+                    <li>Email</li>
+                    <li>FechaRegistro</li>
+                    <li>Activo</li>
+                </ul>
+
+                <small>
+                    El campo Id será generado automáticamente
+                    por SQL Server, si está configurado como IDENTITY.
+                </small>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Vista previa -->
+    <section class="preview-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Vista previa de registros</h2>
+                <p>
+                    Revisa los datos antes de insertarlos
+                    en la base de datos.
+                </p>
+            </div>
+
+            <span class="preview-count" id="totalPreview">
+                0 registros
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Fecha de registro</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaUsuarios">
+
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            <i class="fa-solid fa-inbox"></i>
+                            <p>
+                                Configura los parámetros y
+                                selecciona Vista previa.
+                            </p>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+@section Scripts {    
+    <script src="~/js/usuario.js" asp-append-version="true"></script>    
+}

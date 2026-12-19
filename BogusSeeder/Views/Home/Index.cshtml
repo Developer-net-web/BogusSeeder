@@ -1,0 +1,187 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="faker-dashboard">
+
+    <!-- Encabezado -->
+    <section class="dashboard-header">
+        <div>
+            <span class="section-subtitle">FAKER DATA STUDIO</span>
+            <h1>Generador de datos</h1>
+            <p>
+                Administra y genera información ficticia
+                para tu base de datos Cafetería.
+            </p>
+        </div>
+
+        <div class="database-status">
+            <i class="fa-solid fa-database"></i>
+            <span>Base de datos: Cafetería</span>
+            <span class="status-indicator"></span>
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-table-list"></i>
+            </div>
+            <div>
+                <span>Entidades disponibles</span>
+                <h3 id="totalEntidades">4</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <div>
+                <span>Registros generados</span>
+                <h3 id="totalRegistros">0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+                <span>Última ejecución</span>
+                <h3 id="ultimaEjecucion">Sin actividad</h3>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Entidades -->
+    <section class="entities-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Generadores disponibles</h2>
+                <p>Selecciona una entidad para configurar sus datos.</p>
+            </div>
+        </div>
+
+        <div class="entities-grid">
+
+            <!-- Usuarios -->
+            <article class="entity-card">
+                <div class="entity-card-header">
+                    <div class="entity-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span class="entity-status available">Disponible</span>
+                </div>
+
+                <div class="entity-card-body">
+                    <h3>Usuarios</h3>
+                    <p>
+                        Genera nombres, correos electrónicos,
+                        fechas de registro y estados.
+                    </p>
+                </div>
+
+                <div class="entity-card-footer">
+                    <a asp-controller="Home"
+                       asp-action="Usuarios"
+                       class="btn-entity">
+                        Configurar generador
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Productos -->
+            <article class="entity-card">
+                <div class="entity-card-header">
+                    <div class="entity-icon">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <span class="entity-status available">Disponible</span>
+                </div>
+
+                <div class="entity-card-body">
+                    <h3>Productos</h3>
+                    <p>
+                        Genera nombres, precios,
+                        existencias y categorías.
+                    </p>
+                </div>
+
+                <div class="entity-card-footer">
+                    <a asp-controller="Home"
+                       asp-action="Productos"
+                       class="btn-entity">
+                        Configurar generador
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Categorías -->
+            <article class="entity-card">
+                <div class="entity-card-header">
+                    <div class="entity-icon">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <span class="entity-status available">Disponible</span>
+                </div>
+
+                <div class="entity-card-body">
+                    <h3>Categorías</h3>
+                    <p>
+                        Genera nombres y descripciones
+                        para clasificar productos.
+                    </p>
+                </div>
+
+                <div class="entity-card-footer">
+                    <a asp-controller="Home"
+                       asp-action="Categorias"
+                       class="btn-entity">
+                        Configurar generador
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Ventas -->
+            <article class="entity-card">
+                <div class="entity-card-header">
+                    <div class="entity-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <span class="entity-status available">Disponible</span>
+                </div>
+
+                <div class="entity-card-body">
+                    <h3>Ventas</h3>
+                    <p>
+                        Genera transacciones, cantidades,
+                        importes y fechas de venta.
+                    </p>
+                </div>
+
+                <div class="entity-card-footer">
+                    <a asp-controller="Home"
+                       asp-action="Ventas"
+                       class="btn-entity">
+                        Configurar generador
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/index.js" asp-append-version="true"></script>
+}

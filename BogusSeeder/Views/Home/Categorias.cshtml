@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Generador de categorías";
+}
+
+<div class="faker-page">
+
+    <section class="page-header">
+        <div>
+            <a asp-action="Index" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Volver al Dashboard
+            </a>
+
+            <h1>
+                <i class="fa-solid fa-tags"></i>
+                Generador de categorías
+            </h1>
+
+            <p>Genera categorías ficticias para organizar los productos.</p>
+        </div>
+
+        <span class="entity-status active">Disponible</span>
+    </section>
+
+    <!-- Configuración -->
+    <section class="generator-card">
+
+        <div class="card-heading">
+            <h2>Configuración de categorías</h2>
+        </div>
+
+        <form id="formCategoriaSeeder">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label for="cantidadCategorias">Cantidad de registros</label>
+                <input type="number"
+                       id="cantidadCategorias"
+                       name="cantidad"
+                       class="form-control"
+                       value="10"
+                       min="1"
+                       max="10"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label for="localeCategoria">Configuración regional</label>
+                <select id="localeCategoria"
+                        name="locale"
+                        class="form-select"
+                        required>
+                    <option value="es_MX" selected>Español - México</option>
+                    <option value="en">Inglés</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button"
+                        id="btnVistaPrevia"
+                        class="btn btn-outline-primary">
+                    <i class="fa-solid fa-eye"></i>
+                    Vista previa
+                </button>
+
+                <button type="submit"
+                        id="btnGenerarCategorias"
+                        class="btn btn-primary"
+                        disabled>
+                    <i class="fa-solid fa-database"></i>
+                    Generar categorías
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Vista previa -->
+    <section class="generator-card preview-card">
+
+        <div class="card-heading">
+            <h2>
+                <i class="fa-solid fa-table-list"></i>
+                Vista previa de categorías
+            </h2>
+
+            <span id="totalPreview">0 registros</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaCategorias">
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            Genera una vista previa para consultar las categorías.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/categoria.js" asp-append-version="true"></script>
+}

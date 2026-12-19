@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "Generador de ventas";
+}
+
+<div class="faker-page">
+
+    <section class="page-header">
+        <div>
+            <a asp-action="Index" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Volver al Dashboard
+            </a>
+
+            <h1>
+                <i class="fa-solid fa-cart-shopping"></i>
+                Generador de ventas
+            </h1>
+
+            <p>Genera transacciones ficticias relacionadas con usuarios y productos.</p>
+        </div>
+
+        <span class="entity-status active">Disponible</span>
+    </section>
+
+    <section class="generator-card">
+
+        <div class="card-heading">
+            <h2>Configuración de ventas</h2>
+        </div>
+
+        <form id="formVentaSeeder">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label for="cantidadVentas">Cantidad de ventas</label>
+                <input type="number"
+                       id="cantidadVentas"
+                       name="cantidad"
+                       class="form-control"
+                       value="100"
+                       min="1"
+                       max="10000"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label for="fechaDesde">Fecha inicial</label>
+                <input type="date"
+                       id="fechaDesde"
+                       name="fechaDesde"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label for="fechaHasta">Fecha final</label>
+                <input type="date"
+                       id="fechaHasta"
+                       name="fechaHasta"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="form-actions">
+                <button type="button"
+                        id="btnVistaPrevia"
+                        class="btn btn-outline-primary">
+                    <i class="fa-solid fa-eye"></i>
+                    Vista previa
+                </button>
+
+                <button type="submit"
+                        id="btnGenerarVentas"
+                        class="btn btn-primary"
+                        disabled>
+                    <i class="fa-solid fa-database"></i>
+                    Generar ventas
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Vista previa -->
+    <section class="generator-card preview-card">
+
+        <div class="card-heading">
+            <h2>
+                <i class="fa-solid fa-table-list"></i>
+                Vista previa de ventas
+            </h2>
+
+            <span id="totalPreview">0 registros</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Usuario ID</th>
+                        <th>Producto ID</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Fecha de venta</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaVentas">
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            Genera una vista previa para consultar las ventas.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/venta.js" asp-append-version="true"></script>
+}

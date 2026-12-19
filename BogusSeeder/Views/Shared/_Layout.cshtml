@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Faker Data Studio</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <!-- Estilos de aplicación -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BogusSeeder.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/faker.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <header class="main-header">
+
+        <nav class="navbar navbar-expand-lg">
+
+            <div class="container-fluid">
+
+                <!-- BRAND -->
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+
+                    <span class="brand-icon">
+                        <i class="fa-solid fa-database"></i>
+                    </span>
+
+                    <span class="brand-info">
+                        <strong>FAKER DATA</strong>
+                        <small>STUDIO</small>
+                    </span>
+
+                </a>
+
+                <!-- TOGGLE -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Abrir menú">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <!-- NAVIGATION -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                <i class="fa-solid fa-house"></i>
+                                Dashboard
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Usuarios">
+
+                                <i class="fa-solid fa-users"></i>
+                                Usuarios
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Productos">
+
+                                <i class="fa-solid fa-box-open"></i>
+                                Productos
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Categorias">
+
+                                <i class="fa-solid fa-tags"></i>
+                                Categorías
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Ventas">
+
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                Ventas
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==================================================
+         MAIN CONTENT
+         ================================================== -->
+
+    <main class="main-content">
+
+        <div class="container-fluid">
+
+            @RenderBody()
+
+        </div>
+
+    </main>
+
+
+    <!-- ==================================================
+         FOOTER
+         ================================================== -->
+
+    <footer class="main-footer">
+
+        <div class="container-fluid">
+
+            <div class="footer-content">
+
+                <div>
+                    <strong>FAKER DATA STUDIO</strong>
+                    <span>Generación de datos ficticios con Bogus.</span>
+                </div>
+
+                <div class="footer-right">
+                    <span>Powered by</span>
+                    <strong>.NET & Bogus</strong>
+                    <span>© 2026</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==================================================
+         SCRIPTS
+         ================================================== -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+﻿@{
+    ViewData["Title"] = "Generador de productos";
+}
+
+<div class="faker-page">
+
+    <section class="page-header">
+        <div>
+            <a asp-action="Index" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Volver al Dashboard
+            </a>
+
+            <h1>
+                <i class="fa-solid fa-box-open"></i>
+                Generador de productos
+            </h1>
+
+            <p>Genera información ficticia para el catálogo de productos.</p>
+        </div>
+
+        <span class="entity-status active">Disponible</span>
+    </section>
+
+    <!-- Configuración -->
+    <section class="generator-card">
+
+        <div class="card-heading">
+            <h2>Configuración de productos</h2>
+        </div>
+
+        <form id="formProductoSeeder">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label for="cantidadProductos">Cantidad de registros</label>
+                <input type="number"
+                       id="cantidadProductos"
+                       name="cantidad"
+                       class="form-control"
+                       value="100"
+                       min="1"
+                       max="10000"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label for="categoriaProducto">Categoría</label>
+
+                <select id="categoriaProducto"
+                        name="categoriaId"
+                        class="form-select">
+                    <option value="">Todas las categorías</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="precioMinimo">Precio mínimo</label>
+                <input type="number"
+                       id="precioMinimo"
+                       name="precioMinimo"
+                       class="form-control"
+                       min="0.01"
+                       step="0.01"
+                       value="10"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label for="precioMaximo">Precio máximo</label>
+                <input type="number"
+                       id="precioMaximo"
+                       name="precioMaximo"
+                       class="form-control"
+                       min="0.01"
+                       step="0.01"
+                       value="500"
+                       required />
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button"
+                        id="btnVistaPrevia"
+                        class="btn btn-outline-primary">
+                    <i class="fa-solid fa-eye"></i>
+                    Vista previa
+                </button>
+
+                <button type="submit"
+                        id="btnGenerarProductos"
+                        class="btn btn-primary"
+                        disabled>
+                    <i class="fa-solid fa-database"></i>
+                    Generar productos
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Vista previa -->
+    <section class="generator-card preview-card">
+
+        <div class="card-heading">
+            <h2>
+                <i class="fa-solid fa-table-list"></i>
+                Vista previa de productos
+            </h2>
+
+            <span id="totalPreview">0 registros</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Categoría ID</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaProductos">
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            Genera una vista previa para consultar los productos.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/producto.js" asp-append-version="true"></script>
+}
