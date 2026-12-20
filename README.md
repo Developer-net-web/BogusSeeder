@@ -1,7 +1,5 @@
 # BogusSeeder – Café Virtual
 
-![Dashboard de BogusSeeder](docs/images/BogusSeeder.png)
-
 ## 1. Descripción
 
 BogusSeeder es una aplicación ASP.NET Core MVC desarrollada para generar datos ficticios y almacenarlos en la base de datos de Café Virtual.
@@ -9,6 +7,8 @@ BogusSeeder es una aplicación ASP.NET Core MVC desarrollada para generar datos 
 Utiliza la biblioteca **Bogus** para generar información de prueba y permite visualizar los registros antes de insertarlos en SQL Server.
 
 El objetivo es facilitar la creación de datos coherentes con el dominio de una cafetería.
+
+![Dashboard de BogusSeeder](docs/images/BogusSeeder.png)
 
 ## 2. Tecnologías utilizadas
 
