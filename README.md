@@ -1,8 +1,6 @@
-## Dashboard
+# BogusSeeder – Café Virtual
 
 ![Dashboard de BogusSeeder](docs/images/BogusSeeder.png)
-
-# BogusSeeder – Café Virtual
 
 ## 1. Descripción
 
